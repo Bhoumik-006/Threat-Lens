@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThreatLens | Intelligence Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside><div class="brand"><span class="mark">+</span><div><strong>ThreatLens</strong><small>INTELLIGENCE CONSOLE</small></div></div><nav><a class="active" href="#overview">Overview</a><a href="#indicators">Indicators</a><a href="#sources">Sources</a></nav><div class="side-note"><span class="pulse"></span><div><small>SYSTEM STATUS</small><b>Monitoring active</b></div></div></aside>
+  <main><header><div><p class="kicker">THREAT INTELLIGENCE / LIVE FEED</p><h1>Operations overview</h1></div><button id="refresh" class="action">↻ Refresh feeds</button></header>
+    <section class="metrics"><article><span>Total indicators</span><b id="total">--</b><small>Across all connected sources</small></article><article><span>High confidence</span><b id="high">--</b><small>Confidence score ≥ 75</small></article><article><span>Active sources</span><b id="sourcesCount">--</b><small>Connectors reporting data</small></article><article class="accent"><span>Last ingestion</span><b id="lastIngest">--</b><small id="lastStatus">Waiting for telemetry</small></article></section>
+    <section class="grid"><article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">CLASSIFICATION</span><h2>Threat composition</h2></div><span class="live">● LIVE</span></div><div class="chart-wrap"><canvas id="threatChart"></canvas></div></article><article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">FEED COVERAGE</span><h2>Source contribution</h2></div></div><div class="chart-wrap"><canvas id="sourceChart"></canvas></div></article></section>
+    <section id="indicators" class="panel table-panel"><div class="panel-head"><div><span class="eyebrow">INDICATOR REGISTRY</span><h2>Recent indicators</h2></div><div class="filters"><input id="search" placeholder="Search indicators..."><select id="type"><option value="">All types</option><option>ip</option><option>domain</option><option>hash</option><option>url</option></select><select id="threat"><option value="">All threats</option><option>malware</option><option>phishing</option><option>c2</option><option>unknown</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Indicator</th><th>Type</th><th>Classification</th><th>Sources</th><th>Confidence</th><th>Last seen</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Loading intelligence...</td></tr></tbody></table></div></section>
+    <section id="sources" class="panel log-panel"><div class="panel-head"><div><span class="eyebrow">PIPELINE ACTIVITY</span><h2>Ingestion log</h2></div></div><div id="logs" class="logs"></div></section>
+  </main><script src="/static/dashboard.js"></script>
+</body></html>
