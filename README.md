@@ -38,9 +38,10 @@ IoCs are deduplicated by their normalized `indicator`. A repeated indicator keep
 - `GET /iocs?page=1&page_size=25&type=ip&min_confidence=70`
 - `GET /iocs?q=example.com&source=alienvault_otx`
 - `GET /iocs/{id}`
+- `POST /iocs/{id}/enrich/virustotal`
 - `GET /stats`
 - `POST /ingest/otx`
 - `POST /ingest`
 - `GET /docs`
 
-VirusTotal is query-oriented: its connector exposes `enrich(indicator, indicator_type)` for reputation lookups. AbuseIPDB pulls its blacklist, while MISP uses `/events/restSearch` to extract supported attributes.
+VirusTotal is query-oriented: use the enrichment endpoint to look up an existing indicator and merge its reputation data. AbuseIPDB pulls its blacklist, while MISP uses `/events/restSearch` to extract supported attributes. Scheduled and refresh-all jobs run the three bulk connectors; VirusTotal enrichment is on demand.

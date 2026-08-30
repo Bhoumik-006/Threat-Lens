@@ -4,14 +4,13 @@ from app.config import settings
 from app.connectors.otx import OTXConnector
 from app.connectors.abuseipdb import AbuseIPDBConnector
 from app.connectors.misp import MISPConnector
-from app.connectors.virustotal import VirusTotalConnector
 from app.services.ingestion import run_ingestion
 
 scheduler = AsyncIOScheduler()
 
 
 def start_scheduler() -> None:
-    for connector in (OTXConnector, AbuseIPDBConnector, MISPConnector, VirusTotalConnector):
+    for connector in (OTXConnector, AbuseIPDBConnector, MISPConnector):
         async def refresh(connector=connector) -> None:
             await run_ingestion(connector())
 
